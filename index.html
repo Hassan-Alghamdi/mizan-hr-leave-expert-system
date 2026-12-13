@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mizan — Leave Decision Engine</title>
+<style>
+:root{--g:#00463c;--g2:#0a5c50;--lime:#e6f5c8;--bg:#f6f7f4;--card:#fff;--ink:#14201d;--mut:#66726e;--line:#e3e8e4;--ok:#1b7f4b;--warn:#b7791f;--bad:#b83232;--okb:#e3f4ea;--warnb:#fbf0d9;--badb:#fbe6e6}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+aside{width:230px;background:var(--g);color:#e9f3ef;padding:20px 14px;position:sticky;top:0;height:100vh;flex:none;display:flex;flex-direction:column}
+.logo{font:700 22px 'Inter Tight',Inter,sans-serif;color:#fff;padding:0 10px 18px;letter-spacing:.3px}.logo span{color:var(--lime)}
+aside button.nav{all:unset;display:block;cursor:pointer;padding:9px 12px;border-radius:8px;margin:2px 0;color:#cfe3dc;width:calc(100% - 24px)}
+aside button.nav:hover{background:rgba(255,255,255,.08)}aside button.nav.on{background:var(--lime);color:var(--g);font-weight:600}
+aside .foot{margin-top:auto;font-size:12px;color:#9fc0b6;padding:0 10px}
+main{flex:1;padding:26px 32px;max-width:1150px;min-width:0}
+h2{font:700 24px 'Inter Tight',Inter,sans-serif;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;gap:14px}.k4{grid-template-columns:repeat(4,1fr)}.k2{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi b{display:block;font:700 28px 'Inter Tight',Inter,sans-serif}.kpi small{color:var(--mut)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.Approved{background:var(--okb);color:var(--ok)}.Flagged{background:var(--warnb);color:var(--warn)}.Rejected{background:var(--badb);color:var(--bad)}.Denied{background:#eceeed;color:#555}
+table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);padding:7px 8px;position:sticky;top:0;background:#fff}td{padding:7px 8px;border-bottom:1px solid #f0f2f0}
+tr.click{cursor:pointer}tr.click:hover td{background:#f7faf6}
+.scroll{max-height:420px;overflow:auto}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
+input,select{font:inherit;padding:7px 9px;border:1px solid #ccd5d0;border-radius:8px;background:#fff;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>div{flex:1;min-width:110px}
+.btn{background:var(--g);color:#fff;border:0;padding:9px 16px;border-radius:8px;font:600 13px inherit;cursor:pointer}.btn:hover{background:var(--g2)}
+.btn.ghost{background:#fff;color:var(--g);border:1px solid var(--g)}
+.bar{height:10px;background:#edf0ee;border-radius:6px;overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.note{background:var(--lime);border-radius:10px;padding:10px 14px;color:#1d3b2c;margin:12px 0}
+.mut{color:var(--mut)}.tr{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.7}
+.tr .hit{color:var(--ok);font-weight:600}.tr .miss{color:#99a39f}
+.days{display:flex;gap:6px;align-items:flex-end;height:120px;margin-top:8px}.days div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.days i{display:block;border-radius:4px 4px 0 0;background:var(--g);margin:0 auto 3px;width:70%}.days i.full{background:var(--warn)}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+.page{display:none}.page.on{display:block}
+@media(max-width:800px){body{flex-direction:column}aside{width:auto;height:auto;position:static;flex-direction:row;flex-wrap:wrap;padding:10px}aside .foot{display:none}.logo{padding:0 10px}main{padding:16px}.k4{grid-template-columns:1fr 1fr}.k2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">Miz<span>an</span></div>
+  <button class="nav on" data-p="overview">Overview</button>
+  <button class="nav" data-p="requests">Requests</button>
+  <button class="nav" data-p="capacity">Team capacity</button>
+  <button class="nav" data-p="queue">Review queue</button>
+  <button class="nav" data-p="data">Data</button>
+  <button class="nav" data-p="how">How it decides</button>
+  <div class="foot" id="src">Loading…</div>
+</aside>
+<main>
+
+<section class="page on" id="overview">
+  <h2>Overview</h2><p class="sub" id="ovsub"></p>
+  <div class="grid k4" id="kpis"></div>
+  <div class="grid k2" style="margin-top:14px">
+    <div class="card"><b>Decisions by department</b><div id="depts" style="margin-top:10px"></div></div>
+    <div class="card"><b>Which rule decided</b><div id="rules" style="margin-top:10px"></div></div>
+  </div>
+</section>
+
+<section class="page" id="requests">
+  <h2>Requests</h2><p class="sub">Every request is decided by the rules. Click a row to see exactly why.</p>
+  <div class="row" style="margin-bottom:10px">
+    <div><label>Decision</label><select id="fDec"><option value="">All</option><option>Approved</option><option>Flagged</option><option>Rejected</option></select></div>
+    <div><label>Department</label><select id="fDept"></select></div>
+    <div><label>Search ID</label><input id="fQ" placeholder="EMP00001"></div>
+  </div>
+  <div class="grid k2" style="grid-template-columns:1.4fr 1fr">
+    <div class="card scroll" id="reqTbl"></div>
+    <div class="card"><b>Why this decision?</b><div id="trace" class="tr" style="margin-top:8px"><span class="mut">Select a request.</span></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <b>What-if</b><p class="mut" style="margin:2px 0 8px">Change the facts and see the rules re-fire.</p>
+      <div class="row"><div><label>Leave balance</label><input id="wBal" inputmode="numeric" lang="en"></div><div><label>Requested days</label><input id="wDays" inputmode="numeric" lang="en"></div></div>
+      <div class="row" style="margin-top:8px"><div><label>GOSI</label><select id="wGosi"><option value="1">Compliant</option><option value="0">Not compliant</option></select></div><div><label>Active violation</label><select id="wViol"><option value="0">No</option><option value="1">Yes</option></select></div></div>
+      <div id="wRes" style="margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="capacity">
+  <h2>Team capacity</h2><p class="sub">Approved requests also have to fit the department's daily absence limit. The solver picks the combination that approves the most.</p>
+  <div class="card"><div class="row">
+    <div><label>Department</label><select id="cDept"></select></div>
+    <div><label>Staff</label><input id="cStaff" value="20" inputmode="numeric" lang="en"></div>
+    <div><label>Max absent (%)</label><input id="cRatio" value="20" inputmode="numeric" lang="en"></div>
+    <div><label>Leave from</label><input id="cFrom" value="2026-10-04" lang="en"></div>
+    <div><label>Leave to</label><input id="cTo" value="2026-10-05" lang="en"></div>
+    <div><label>Requests</label><input id="cLim" value="12" inputmode="numeric" lang="en"></div>
+    <div style="flex:none"><button class="btn" id="cRun">Run</button></div>
+  </div></div>
+  <div id="cOut"></div>
+</section>
+
+<section class="page" id="queue">
+  <h2>Review queue</h2><p class="sub">Flagged requests need a person. This finds the order that keeps the total waiting cost lowest.</p>
+  <div class="card"><div class="row">
+    <div><label>Requests in queue</label><input id="qN" value="8" inputmode="numeric" lang="en"></div>
+    <div><label>Urgency weight (w1)</label><input id="qW1" value="10" inputmode="numeric" lang="en"></div>
+    <div><label>Criticality weight (w2)</label><input id="qW2" value="5" inputmode="numeric" lang="en"></div>
+    <div style="flex:none"><button class="btn" id="qRun">Run</button></div>
+  </div></div>
+  <div id="qOut"></div>
+</section>
+
+<section class="page" id="data">
+  <h2>Data</h2><p class="sub">Use the project dataset, or load your own file.</p>
+  <div class="card">
+    <div class="row"><div style="flex:none"><button class="btn" id="useProj">Use sample dataset (200)</button></div>
+    <div style="flex:none"><button class="btn ghost" id="useSample">Generate small sample</button></div>
+    <div><label>Upload CSV</label><input type="file" id="upl" accept=".csv"></div></div>
+    <div id="dInfo" class="mut" style="margin-top:12px"></div>
+    <p class="mut" style="margin-bottom:0">Expected columns: Employee_ID, Department, Contract_Type, Leave_Balance, GOSI_Status, Active_Violation, Requested_Days, Request_Date, Leave_Start_Date.</p>
+  </div>
+</section>
+
+<section class="page" id="how">
+  <h2>How it decides</h2><p class="sub">Three steps, each one explainable.</p>
+  <div class="grid">
+    <div class="card"><b>1 · Rules (expert system)</b><p>Forward chaining over the request facts. Rules are checked by priority:</p>
+      <table><tr><th>Priority</th><th>Rule</th><th>Condition</th><th>Decision</th></tr>
+      <tr><td>1st</td><td>Rule 2</td><td>GOSI not compliant</td><td><span class="pill Flagged">Flagged</span></td></tr>
+      <tr><td>2nd</td><td>Rule 3</td><td>Active violation</td><td><span class="pill Flagged">Flagged</span></td></tr>
+      <tr><td>3rd</td><td>Rule 4</td><td>Requested days &gt; balance</td><td><span class="pill Rejected">Rejected</span></td></tr>
+      <tr><td>4th</td><td>Rule 1</td><td>Balance enough, GOSI ok, no violation</td><td><span class="pill Approved">Approved</span> (pending capacity)</td></tr></table></div>
+    <div class="card"><b>2 · Capacity (CSP)</b><p>Approved requests are checked against the daily absence limit = floor(staff × ratio). Backtracking with forward checking, MRV ordering and branch &amp; bound finds the maximum number of approvals.</p></div>
+    <div class="card"><b>3 · Review order (A*)</b><p>Flagged requests wait for a reviewer. Cost of reviewing a request on day t is w × t, where w grows with delay, urgency and criticality. A* with an exact, admissible heuristic finds the cheapest order while expanding only a fraction of the possible states.</p></div>
+    <div class="card"><b>Why rules and not a trained model?</b><p style="margin:0">There is no historical decision data to learn from, and every decision must be explainable to an employee and an auditor.</p></div>
+  </div>
+</section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="engine.js"></script>
+<script>
+const $=id=>document.getElementById(id), H=window.HRE, DEC={"Approved (pending CSP)":"Approved","Flagged for Review":"Flagged","Rejected":"Rejected"};
+const fmt=n=>Number(n).toLocaleString('en-US'); let R=[],ST=null,SRC='';
+const pill=d=>`<span class="pill ${d}">${d}</span>`;
+function load(raw,src){
+  const p=H.preprocess(raw,"2026-10-20"); H.runExpert(p.rows);
+  R=p.rows;ST=p.stats;SRC=src;R.forEach(r=>{r.dec=DEC[r.Decision_ES]||r.Decision_ES});
+  const ds=[...new Set(R.map(r=>r.Department))].sort();
+  for(const id of ['fDept','cDept']){const s=$(id);s.innerHTML=(id==='fDept'?'<option value="">All</option>':'')+ds.map(d=>`<option>${d}</option>`).join('');}
+  if(ds.includes('Finance'))$('cDept').value='Finance';
+  $('src').textContent=src+' · '+fmt(R.length)+' requests';
+  $('dInfo').innerHTML=`<b>${fmt(R.length)}</b> requests loaded from <b>${src}</b>. Duplicates removed: ${ST.duplicates}. Missing values filled: ${ST.imputedViolation+ST.imputedBalance}.`;
+  renderOverview();renderReq();runCap();runQ();
+}
+function renderOverview(){
+  const c={Approved:0,Flagged:0,Rejected:0},rl={};R.forEach(r=>{c[r.dec]++;rl[r.Rule_Fired]=(rl[r.Rule_Fired]||0)+1});
+  $('ovsub').textContent=`${fmt(R.length)} requests decided by rules · evaluation date 2026-10-20`;
+  $('kpis').innerHTML=[['Total requests',R.length,''],['Approved (pending capacity)',c.Approved,'Approved'],['Flagged for review',c.Flagged,'Flagged'],['Rejected',c.Rejected,'Rejected']].map(([t,v,k])=>`<div class="card kpi"><small>${t}</small><b>${fmt(v)}</b>${k?pill(k):''}</div>`).join('');
+  const ds={};R.forEach(r=>{(ds[r.Department]=ds[r.Department]||{Approved:0,Flagged:0,Rejected:0,n:0})[r.dec]++;ds[r.Department].n++});
+  $('depts').innerHTML=Object.entries(ds).map(([d,o])=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between"><span>${d}</span><span class="mut">${fmt(o.n)}</span></div><div class="bar"><i style="width:${o.Approved/o.n*100}%;background:var(--ok)"></i><i style="width:${o.Flagged/o.n*100}%;background:#e0a526"></i><i style="width:${o.Rejected/o.n*100}%;background:var(--bad)"></i></div></div>`).join('')+'<div class="mut" style="font-size:12px">green approved · amber flagged · red rejected</div>';
+  const names={"Rule 1":"Eligible → Approved","Rule 2":"GOSI not compliant → Flagged","Rule 3":"Active violation → Flagged","Rule 4":"Days exceed balance → Rejected"};
+  $('rules').innerHTML=Object.keys(rl).sort().map(k=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0f2f0"><span><b>${k}</b> <span class="mut">${names[k]||''}</span></span><b>${fmt(rl[k])}</b></div>`).join('');
+}
+let sel=null;
+function renderReq(){
+  const d=$('fDec').value,dp=$('fDept').value,q=$('fQ').value.trim().toUpperCase();
+  const f=R.filter(r=>(!d||r.dec===d)&&(!dp||r.Department===dp)&&(!q||r.Employee_ID.includes(q))).slice(0,200);
+  $('reqTbl').innerHTML=`<table><tr><th>ID</th><th>Dept</th><th>Bal</th><th>Days</th><th>Decision</th><th>Rule</th></tr>${f.map(r=>`<tr class="click" data-i="${R.indexOf(r)}"><td>${r.Employee_ID}</td><td>${r.Department}</td><td>${r.Leave_Balance}</td><td>${r.Requested_Days}</td><td>${pill(r.dec)}</td><td>${r.Rule_Fired}</td></tr>`).join('')}</table>`+(f.length===200?'<div class="mut" style="padding:8px">Showing first 200 — use the filters.</div>':'');
+}
+function traceHTML(r){
+  const m=H.matchingRules(r),fired=H.expertDecision(r)[1];
+  const all=[["Rule 2","GOSI not compliant","Is_GOSI_Compliant = "+r.Is_GOSI_Compliant],["Rule 3","Active violation","Has_Violation = "+r.Has_Violation],["Rule 4","Days > balance",`${r.Requested_Days} vs balance ${r.Leave_Balance}`],["Rule 1","Eligible",`${r.Requested_Days} ≤ ${r.Leave_Balance}, GOSI ok, no violation`]];
+  const ids=m.map(x=>x.rule);
+  return all.map(([k,t,e])=>`<div class="${ids.includes(k)?'hit':'miss'}">${k===fired?'▶ ':''}${k} — ${t}: ${ids.includes(k)?'MATCH':'no'} <span class="mut">(${e})</span></div>`).join('')+`<div style="margin-top:8px">Final: <b>${DEC[H.expertDecision(r)[0]]||H.expertDecision(r)[0]}</b> by <b>${fired}</b> (highest priority match)</div>`;
+}
+function whatif(){
+  if(!sel)return;
+  const r=Object.assign({},sel,{Leave_Balance:+$('wBal').value||0,Requested_Days:+$('wDays').value||0,Is_GOSI_Compliant:+$('wGosi').value,Has_Violation:+$('wViol').value});
+  const [d]=H.expertDecision(r);$('wRes').innerHTML=pill(DEC[d]||d)+'<div class="tr" style="margin-top:8px">'+traceHTML(r)+'</div>';
+}
+function pick(i){
+  sel=R[i];$('trace').innerHTML=`<b>${sel.Employee_ID}</b> · ${sel.Department} · ${sel.Contract_Type}<br>`+traceHTML(sel);
+  $('wBal').value=sel.Leave_Balance;$('wDays').value=sel.Requested_Days;$('wGosi').value=sel.Is_GOSI_Compliant;$('wViol').value=sel.Has_Violation;whatif();
+}
+function runCap(){
+  const o=H.runCSP(R,{dept:$('cDept').value,staff:+$('cStaff').value,ratio:(+$('cRatio').value)/100,from:$('cFrom').value,to:$('cTo').value,limit:(()=>{const v=Math.min(20,Math.max(1,Math.round(+$('cLim').value)||12));$('cLim').value=v;return v})()});
+  if(!o||!o.rows||!o.rows.length){$('cOut').innerHTML='<div class="note">No approved requests in that department and date range.</div>';return}
+  const mx=Math.max(o.cap,...o.daily.map(x=>x.all));
+  $('cOut').innerHTML=`<div class="grid k4" style="margin:14px 0"><div class="card kpi"><small>Daily limit</small><b>${o.cap}</b></div><div class="card kpi"><small>Requests considered</small><b>${o.n}</b></div><div class="card kpi"><small>Approved by solver</small><b>${o.best}</b></div><div class="card kpi"><small>First-come-first-served</small><b>${o.fcfsCount}</b></div></div>
+  <div class="note">${o.best>o.fcfsCount?`The solver approves <b>${o.best-o.fcfsCount} more</b> than first-come-first-served.`:'Here first-come-first-served already reaches the best answer — try more requests or a tighter limit.'} Search nodes explored: <b>${fmt(o.nodes)}</b>.</div>
+  <div class="grid k2" style="grid-template-columns:1.3fr 1fr"><div class="card scroll"><table><tr><th>ID</th><th>Leave days</th><th>Requested</th><th>Overlaps</th><th>Result</th></tr>${o.rows.map(x=>`<tr><td>${x.id}</td><td>${x.covers}</td><td>${x.requested}</td><td>${x.overlaps}</td><td>${pill(x.decision)}</td></tr>`).join('')}</table></div>
+  <div class="card"><b>Absent per day (approved)</b><div class="days">${o.daily.slice(0,14).map(x=>`<div><i class="${x.count>=o.cap?'full':''}" style="height:${Math.max(3,x.count/mx*100)}px"></i>${x.date.slice(3)}<br><b>${x.count}</b></div>`).join('')}</div><div class="mut" style="font-size:12px;margin-top:8px">amber = day at the limit</div></div></div>`;
+}
+function heur(table,mode){ // count states expanded for zero / basic / exact heuristics
+  const w=table.map(x=>x.f_n),n=w.length,full=(1<<n)-1;
+  const rest=m=>w.map((v,i)=>m>>i&1?0:v).filter(v=>v).sort((a,b)=>b-a);
+  const h=(m,t)=>{const r=rest(m);if(mode==='zero')return 0;if(mode==='basic')return r.reduce((s,v)=>s+v*(t+1),0);return r.reduce((s,v,i)=>s+v*(t+1+i),0)};
+  const g={0:0},open=[{m:0,t:0,f:h(0,0)}],seen=new Set();let ex=0;
+  while(open.length){let bi=0;open.forEach((o,i)=>{if(o.f<open[bi].f)bi=i});const c=open.splice(bi,1)[0];if(seen.has(c.m))continue;seen.add(c.m);if(c.m===full)break;ex++;
+    for(let i=0;i<n;i++)if(!(c.m>>i&1)){const nm=c.m|1<<i,ng=g[c.m]+w[i]*(c.t+1);if(g[nm]===undefined||ng<g[nm]){g[nm]=ng;open.push({m:nm,t:c.t+1,f:ng+h(nm,c.t+1)})}}}
+  return ex;
+}
+function runQ(){
+  const nq=Math.min(12,Math.max(1,Math.round(+$('qN').value)||8));$('qN').value=nq;const o=H.runAstar(R,{w1:Math.max(0,+$('qW1').value||0),w2:Math.max(0,+$('qW2').value||0),limit:nq});
+  if(!o||!o.table||!o.table.length){$('qOut').innerHTML='<div class="note">No flagged requests waiting.</div>';return}
+  const sv=o.fifoCost-o.cost,pc=o.fifoCost?(sv/o.fifoCost*100):0,small=o.table.length<=10;
+  $('qOut').innerHTML=`<div class="grid k4" style="margin:14px 0"><div class="card kpi"><small>Requests</small><b>${o.table.length}</b></div><div class="card kpi"><small>Optimal cost (A*)</small><b>${fmt(o.cost)}</b></div><div class="card kpi"><small>Arrival-order cost</small><b>${fmt(o.fifoCost)}</b></div><div class="card kpi"><small>Saved</small><b>${pc.toFixed(1)}%</b></div></div>
+  <div class="note">A* expanded <b>${fmt(o.expanded)}</b> states out of ${fmt(o.subsets)} possible (${fmt(o.perms)} orderings).${small?' Heuristic comparison — zero: <b>'+heur(o.table,'zero')+'</b>, basic: <b>'+heur(o.table,'basic')+'</b>, exact: <b>'+heur(o.table,'exact')+'</b> states.':''}</div>
+  <div class="grid k2"><div class="card scroll"><b>Review in this order</b><table><tr><th>Day</th><th>ID</th><th>Dept</th><th>Rule</th><th>Delay</th><th>Weight</th></tr>${o.table.map(x=>`<tr><td>${x.day}</td><td>${x.id}</td><td>${x.dept}</td><td>${x.rule}</td><td>${x.delay}</td><td>${x.f_n}</td></tr>`).join('')}</table></div>
+  <div class="card scroll"><b>Arrival order (for comparison)</b><table><tr><th>Day</th><th>ID</th><th>Weight</th></tr>${o.fifoTable.map(x=>`<tr><td>${x.day}</td><td>${x.id}</td><td>${x.f_n}</td></tr>`).join('')}</table></div></div>`;
+}
+function sample(){
+  const ds=["Finance","Operations","Human Resources","IT","Sales"],out=[];let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=1;i<=400;i++){const st=new Date(Date.UTC(2026,9,4+Math.floor(rnd()*20))),rq=new Date(st-86400000*(1+Math.floor(rnd()*30)));
+    out.push({Employee_ID:'EMP'+String(i).padStart(5,'0'),Department:ds[Math.floor(rnd()*5)],Contract_Type:rnd()<.7?'Saudi, Full-time':'Non-Saudi, Full-time',Leave_Balance:String(Math.floor(rnd()*22)),GOSI_Status:rnd()<.85?'Compliant':'Non-Compliant',Active_Violation:rnd()<.1?'True':'False',Requested_Days:String(1+Math.floor(rnd()*6)),Request_Date:rq.toISOString().slice(0,10),Leave_Start_Date:st.toISOString().slice(0,10)})}
+  return out;
+}
+async function useProject(){try{const t=await (await fetch('HR_Leave_Sample_200.csv')).text();load(H.parseCSV(t),'Sample dataset')}catch(e){load(sample(),'Generated sample')}}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+['fDec','fDept'].forEach(i=>$(i).onchange=renderReq);$('fQ').oninput=renderReq;
+$('reqTbl').onclick=e=>{const tr=e.target.closest('tr.click');if(tr)pick(+tr.dataset.i)};
+['wBal','wDays','wGosi','wViol'].forEach(i=>$(i).oninput=whatif);
+$('cRun').onclick=runCap;$('qRun').onclick=runQ;$('useProj').onclick=useProject;$('useSample').onclick=()=>load(sample(),'Generated sample');
+$('upl').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let raw;if(/\.csv$/i.test(f.name))raw=H.parseCSV(await f.text());else{const wb=XLSX.read(await f.arrayBuffer());raw=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{raw:false,defval:''})}load(raw,f.name)}catch(err){$('dInfo').innerHTML='<span style="color:var(--bad)">Could not read this file: '+err.message+'</span>'}};
+useProject();
+</script>
+</body>
+</html>

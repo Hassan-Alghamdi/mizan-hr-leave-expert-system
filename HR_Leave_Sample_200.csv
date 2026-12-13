@@ -1,0 +1,201 @@
+Employee_ID,Department,Contract_Type,Leave_Balance,GOSI_Status,Active_Violation,Requested_Days,Request_Date,Leave_Start_Date,Decision
+EMP00001,Engineering,"Expat, Part-time",0,Compliant,FALSE,2,2026-09-08,2026-10-11,Rejected
+EMP00002,Engineering,"Expat, Part-time",15,Compliant,FALSE,8,2026-09-25,2026-10-24,Approved
+EMP00003,Human Resources,"Expat, Full-time",18,Non-compliant,FALSE,2,2026-09-15,2026-09-20,Flagged for Review
+EMP00004,Engineering,"Saudi, Full-time",8,Compliant,FALSE,6,2026-09-26,2026-10-13,Approved
+EMP00005,Engineering,"Expat, Full-time",3,Compliant,FALSE,8,2026-09-05,2026-10-08,Rejected
+EMP00006,Engineering,"Expat, Part-time",0,Compliant,FALSE,7,2026-09-03,2026-09-20,Rejected
+EMP00007,Engineering,"Expat, Full-time",12,Compliant,FALSE,8,2026-09-13,2026-10-17,Approved
+EMP00008,Engineering,"Saudi, Part-time",18,Compliant,FALSE,10,2026-09-26,2026-10-01,Approved
+EMP00009,Human Resources,"Expat, Part-time",2,Compliant,FALSE,2,2026-09-23,2026-10-17,Approved
+EMP00010,Human Resources,"Expat, Part-time",0,Compliant,FALSE,2,2026-09-21,2026-10-18,Rejected
+EMP00011,Engineering,"Expat, Part-time",15,Compliant,FALSE,5,2026-09-18,2026-10-18,Approved
+EMP00012,Procurement,"Expat, Part-time",12,Compliant,FALSE,5,2026-09-01,2026-09-07,Approved
+EMP00013,Human Resources,"Expat, Part-time",14,Compliant,FALSE,8,2026-09-15,2026-10-06,Approved
+EMP00014,Engineering,"Expat, Full-time",2,Compliant,FALSE,2,2026-09-15,2026-10-12,Approved
+EMP00015,Finance,"Expat, Part-time",5,Compliant,FALSE,8,2026-09-03,2026-09-28,Rejected
+EMP00016,Operations,"Expat, Part-time",7,Compliant,FALSE,8,2026-09-01,2026-09-08,Rejected
+EMP00017,Engineering,"Expat, Full-time",3,Compliant,FALSE,2,2026-09-20,2026-09-26,Approved
+EMP00018,Procurement,"Saudi, Part-time",20,Compliant,TRUE,8,2026-09-23,2026-10-21,Flagged for Review
+EMP00019,Human Resources,"Saudi, Part-time",5,Compliant,FALSE,10,2026-09-10,2026-09-17,Rejected
+EMP00020,Procurement,"Expat, Part-time",18,Compliant,FALSE,3,2026-09-17,2026-10-17,Approved
+EMP00021,Finance,"Saudi, Full-time",0,Non-compliant,FALSE,1,2026-09-12,2026-10-07,Flagged for Review
+EMP00022,Operations,"Expat, Part-time",0,Compliant,FALSE,8,2026-09-11,2026-10-15,Rejected
+EMP00023,Engineering,"Expat, Full-time",18,Compliant,FALSE,10,2026-09-07,2026-09-25,Approved
+EMP00024,Procurement,"Saudi, Full-time",7,Compliant,TRUE,7,2026-09-02,2026-09-13,Flagged for Review
+EMP00025,Operations,"Saudi, Part-time",2,Compliant,FALSE,4,2026-09-16,2026-10-13,Rejected
+EMP00026,Procurement,"Expat, Part-time",7,Compliant,FALSE,3,2026-09-06,2026-10-02,Approved
+EMP00027,Procurement,"Expat, Full-time",15,Compliant,TRUE,5,2026-09-06,2026-09-22,Flagged for Review
+EMP00028,Operations,"Expat, Full-time",12,Compliant,FALSE,10,2026-09-16,2026-10-05,Approved
+EMP00029,Human Resources,"Saudi, Part-time",7,Compliant,FALSE,8,2026-09-21,2026-10-06,Rejected
+EMP00030,Engineering,"Expat, Full-time",10,Compliant,FALSE,10,2026-09-07,2026-09-15,Approved
+EMP00031,Procurement,"Saudi, Full-time",18,Compliant,FALSE,5,2026-09-22,2026-10-14,Approved
+EMP00032,Procurement,"Saudi, Full-time",3,Compliant,FALSE,1,2026-09-25,2026-10-11,Approved
+EMP00033,Finance,"Saudi, Full-time",8,Compliant,TRUE,6,2026-09-06,2026-09-19,Flagged for Review
+EMP00034,Operations,"Saudi, Full-time",0,Compliant,FALSE,5,2026-09-14,2026-10-19,Rejected
+EMP00035,Finance,"Expat, Full-time",0,Non-compliant,FALSE,10,2026-09-19,2026-10-23,Flagged for Review
+EMP00036,Engineering,"Saudi, Part-time",18,Compliant,FALSE,1,2026-09-13,2026-09-28,Approved
+EMP00037,Finance,"Expat, Part-time",12,Compliant,FALSE,6,2026-09-17,2026-10-13,Approved
+EMP00038,Finance,"Expat, Full-time",10,Non-compliant,FALSE,1,2026-09-10,2026-10-07,Flagged for Review
+EMP00039,Finance,"Saudi, Part-time",3,Compliant,FALSE,1,2026-09-18,2026-10-23,Approved
+EMP00040,Procurement,"Expat, Full-time",21,Compliant,FALSE,2,2026-09-04,2026-09-10,Approved
+EMP00041,Human Resources,"Expat, Part-time",20,Compliant,FALSE,3,2026-09-12,2026-09-30,Approved
+EMP00042,Engineering,"Expat, Part-time",12,Compliant,FALSE,3,2026-09-18,2026-09-23,Approved
+EMP00043,Finance,"Expat, Full-time",5,Compliant,TRUE,10,2026-09-16,2026-10-04,Flagged for Review
+EMP00044,Engineering,"Expat, Full-time",0,Compliant,TRUE,3,2026-09-18,2026-09-24,Flagged for Review
+EMP00045,Human Resources,"Saudi, Full-time",15,Compliant,FALSE,1,2026-09-21,2026-10-03,Approved
+EMP00046,Procurement,"Expat, Full-time",20,Compliant,FALSE,7,2026-09-23,2026-10-09,Approved
+EMP00047,Human Resources,"Expat, Full-time",7,Compliant,FALSE,8,2026-09-18,2026-10-18,Rejected
+EMP00048,Engineering,"Expat, Part-time",20,Compliant,FALSE,1,2026-09-12,2026-10-13,Approved
+EMP00049,Procurement,"Saudi, Full-time",20,Compliant,FALSE,10,2026-09-24,2026-10-07,Approved
+EMP00050,Human Resources,"Expat, Part-time",2,Compliant,FALSE,5,2026-09-19,2026-09-25,Rejected
+EMP00051,Procurement,"Expat, Part-time",15,Compliant,FALSE,10,2026-09-04,2026-09-11,Approved
+EMP00052,Finance,"Expat, Full-time",8,Compliant,FALSE,4,2026-09-06,2026-10-09,Approved
+EMP00053,Human Resources,"Expat, Part-time",10,Non-compliant,FALSE,1,2026-09-20,2026-10-15,Flagged for Review
+EMP00054,Procurement,"Saudi, Part-time",15,Compliant,FALSE,3,2026-09-11,2026-10-03,Approved
+EMP00055,Finance,"Expat, Full-time",0,Non-compliant,FALSE,1,2026-09-12,2026-09-19,Flagged for Review
+EMP00056,Operations,"Saudi, Full-time",5,Compliant,FALSE,2,2026-09-11,2026-10-01,Approved
+EMP00057,Engineering,"Saudi, Part-time",18,Compliant,FALSE,8,2026-09-16,2026-09-24,Approved
+EMP00058,Operations,"Expat, Part-time",20,Compliant,FALSE,6,2026-09-03,2026-09-10,Approved
+EMP00059,Engineering,"Expat, Full-time",8,Compliant,FALSE,6,2026-09-14,2026-10-05,Approved
+EMP00060,Human Resources,"Saudi, Part-time",21,Compliant,FALSE,6,2026-09-06,2026-09-17,Approved
+EMP00061,Human Resources,"Saudi, Part-time",10,Compliant,FALSE,7,2026-09-07,2026-09-16,Approved
+EMP00062,Engineering,"Expat, Full-time",10,Compliant,FALSE,8,2026-09-09,2026-09-18,Approved
+EMP00063,Human Resources,"Expat, Part-time",5,Compliant,FALSE,5,2026-09-19,2026-10-08,Approved
+EMP00064,Human Resources,"Saudi, Part-time",0,Compliant,FALSE,6,2026-09-04,2026-09-30,Rejected
+EMP00065,Engineering,"Expat, Full-time",20,Compliant,FALSE,3,2026-09-01,2026-09-14,Approved
+EMP00066,Operations,"Saudi, Full-time",0,Compliant,FALSE,8,2026-09-16,2026-10-01,Rejected
+EMP00067,Procurement,"Expat, Part-time",20,Non-compliant,FALSE,5,2026-09-11,2026-09-16,Flagged for Review
+EMP00068,Operations,"Saudi, Full-time",18,Compliant,TRUE,4,2026-09-18,2026-10-17,Flagged for Review
+EMP00069,Operations,"Expat, Part-time",7,Compliant,FALSE,3,2026-09-23,2026-10-07,Approved
+EMP00070,Human Resources,"Saudi, Full-time",20,Compliant,FALSE,1,2026-09-09,2026-10-14,Approved
+EMP00071,Finance,"Expat, Full-time",21,Compliant,FALSE,8,2026-09-22,2026-10-18,Approved
+EMP00072,Human Resources,"Saudi, Part-time",18,Compliant,FALSE,6,2026-09-09,2026-09-15,Approved
+EMP00073,Finance,"Expat, Part-time",0,Compliant,FALSE,8,2026-09-07,2026-09-23,Rejected
+EMP00074,Engineering,"Expat, Full-time",18,Non-compliant,FALSE,2,2026-09-24,2026-10-22,Flagged for Review
+EMP00075,Human Resources,"Expat, Full-time",18,Non-compliant,FALSE,10,2026-09-20,2026-10-05,Flagged for Review
+EMP00076,Engineering,"Expat, Part-time",10,Compliant,FALSE,3,2026-09-25,2026-10-08,Approved
+EMP00077,Engineering,"Saudi, Part-time",18,Compliant,TRUE,4,2026-09-07,2026-09-25,Flagged for Review
+EMP00078,Finance,"Expat, Full-time",8,Compliant,FALSE,3,2026-09-18,2026-10-14,Approved
+EMP00079,Engineering,"Saudi, Part-time",12,Compliant,FALSE,4,2026-09-05,2026-09-29,Approved
+EMP00080,Operations,"Expat, Full-time",5,Compliant,FALSE,1,2026-09-26,2026-10-22,Approved
+EMP00081,Procurement,"Saudi, Part-time",5,Non-compliant,FALSE,6,2026-09-05,2026-09-24,Flagged for Review
+EMP00082,Operations,"Expat, Full-time",5,Compliant,FALSE,8,2026-09-18,2026-10-23,Rejected
+EMP00083,Finance,"Saudi, Part-time",10,Compliant,TRUE,7,2026-09-05,2026-10-08,Flagged for Review
+EMP00084,Finance,"Expat, Full-time",2,Compliant,TRUE,6,2026-09-19,2026-10-21,Flagged for Review
+EMP00085,Human Resources,"Saudi, Part-time",5,Compliant,FALSE,2,2026-09-14,2026-10-10,Approved
+EMP00086,Procurement,"Expat, Part-time",5,Compliant,FALSE,8,2026-09-07,2026-09-23,Rejected
+EMP00087,Human Resources,"Expat, Part-time",14,Compliant,FALSE,5,2026-09-21,2026-10-19,Approved
+EMP00088,Finance,"Saudi, Part-time",0,Compliant,FALSE,2,2026-09-25,2026-10-02,Rejected
+EMP00089,Procurement,"Expat, Full-time",0,Compliant,FALSE,7,2026-09-01,2026-09-23,Rejected
+EMP00090,Finance,"Expat, Part-time",10,Compliant,FALSE,8,2026-09-09,2026-10-10,Approved
+EMP00091,Engineering,"Saudi, Full-time",3,Compliant,FALSE,6,2026-09-15,2026-10-02,Rejected
+EMP00092,Finance,"Saudi, Full-time",20,Compliant,FALSE,2,2026-09-15,2026-10-04,Approved
+EMP00093,Human Resources,"Saudi, Full-time",8,Non-compliant,FALSE,2,2026-09-17,2026-10-21,Flagged for Review
+EMP00094,Procurement,"Expat, Full-time",20,Compliant,FALSE,8,2026-09-18,2026-09-23,Approved
+EMP00095,Operations,"Saudi, Full-time",0,Non-compliant,TRUE,10,2026-09-09,2026-09-14,Flagged for Review
+EMP00096,Finance,"Expat, Part-time",15,Non-compliant,FALSE,6,2026-09-23,2026-10-02,Flagged for Review
+EMP00097,Finance,"Expat, Part-time",21,Compliant,FALSE,7,2026-09-08,2026-09-29,Approved
+EMP00098,Engineering,"Expat, Part-time",0,Compliant,FALSE,4,2026-09-25,2026-10-03,Rejected
+EMP00099,Operations,"Expat, Part-time",14,Compliant,FALSE,4,2026-09-13,2026-10-11,Approved
+EMP00100,Engineering,"Saudi, Full-time",8,Compliant,FALSE,5,2026-09-25,2026-10-13,Approved
+EMP00101,Engineering,"Saudi, Full-time",15,Compliant,FALSE,6,2026-09-26,2026-10-07,Approved
+EMP00102,Human Resources,"Saudi, Full-time",14,Compliant,FALSE,2,2026-09-26,2026-10-14,Approved
+EMP00103,Finance,"Saudi, Full-time",2,Compliant,FALSE,10,2026-09-09,2026-10-13,Rejected
+EMP00104,Human Resources,"Saudi, Full-time",2,Compliant,FALSE,10,2026-09-04,2026-10-07,Rejected
+EMP00105,Human Resources,"Saudi, Full-time",21,Compliant,FALSE,1,2026-09-07,2026-10-02,Approved
+EMP00106,Operations,"Expat, Part-time",5,Compliant,FALSE,1,2026-09-10,2026-10-04,Approved
+EMP00107,Engineering,"Saudi, Part-time",3,Compliant,FALSE,3,2026-09-18,2026-10-13,Approved
+EMP00108,Procurement,"Saudi, Full-time",2,Compliant,FALSE,7,2026-09-15,2026-09-22,Rejected
+EMP00109,Procurement,"Saudi, Part-time",0,Compliant,TRUE,3,2026-09-06,2026-09-18,Flagged for Review
+EMP00110,Operations,"Expat, Full-time",10,Compliant,FALSE,3,2026-09-15,2026-09-22,Approved
+EMP00111,Human Resources,"Saudi, Part-time",0,Compliant,FALSE,10,2026-09-25,2026-10-07,Rejected
+EMP00112,Human Resources,"Saudi, Full-time",10,Compliant,FALSE,3,2026-09-01,2026-10-02,Approved
+EMP00113,Finance,"Saudi, Full-time",14,Compliant,FALSE,6,2026-09-17,2026-10-22,Approved
+EMP00114,Procurement,"Expat, Full-time",18,Non-compliant,FALSE,2,2026-09-13,2026-10-16,Flagged for Review
+EMP00115,Operations,"Saudi, Full-time",18,Compliant,FALSE,5,2026-09-24,2026-10-16,Approved
+EMP00116,Human Resources,"Saudi, Part-time",21,Compliant,FALSE,2,2026-09-08,2026-10-04,Approved
+EMP00117,Engineering,"Expat, Full-time",15,Compliant,FALSE,2,2026-09-05,2026-09-10,Approved
+EMP00118,Operations,"Expat, Part-time",0,Compliant,TRUE,5,2026-09-05,2026-09-22,Flagged for Review
+EMP00119,Finance,"Expat, Part-time",3,Compliant,FALSE,2,2026-09-13,2026-10-18,Approved
+EMP00120,Human Resources,"Expat, Part-time",21,Compliant,FALSE,8,2026-09-24,2026-10-18,Approved
+EMP00121,Procurement,"Expat, Full-time",10,Compliant,FALSE,10,2026-09-01,2026-09-12,Approved
+EMP00122,Operations,"Saudi, Part-time",12,Compliant,FALSE,6,2026-09-06,2026-10-06,Approved
+EMP00123,Finance,"Expat, Part-time",18,Compliant,FALSE,4,2026-09-20,2026-10-12,Approved
+EMP00124,Operations,"Saudi, Part-time",10,Compliant,FALSE,3,2026-09-17,2026-10-01,Approved
+EMP00125,Operations,"Expat, Full-time",12,Compliant,FALSE,7,2026-09-21,2026-10-11,Approved
+EMP00126,Engineering,"Expat, Full-time",18,Compliant,FALSE,7,2026-09-08,2026-10-05,Approved
+EMP00127,Engineering,"Saudi, Part-time",18,Compliant,FALSE,6,2026-09-25,2026-10-12,Approved
+EMP00128,Engineering,"Expat, Part-time",0,Compliant,FALSE,6,2026-09-26,2026-10-08,Rejected
+EMP00129,Human Resources,"Expat, Part-time",21,Compliant,TRUE,4,2026-09-07,2026-09-17,Flagged for Review
+EMP00130,Operations,"Saudi, Full-time",5,Compliant,FALSE,1,2026-09-18,2026-09-25,Approved
+EMP00131,Human Resources,"Saudi, Part-time",3,Compliant,FALSE,10,2026-09-21,2026-09-29,Rejected
+EMP00132,Human Resources,"Expat, Part-time",2,Non-compliant,TRUE,6,2026-09-22,2026-10-01,Flagged for Review
+EMP00133,Engineering,"Saudi, Part-time",0,Non-compliant,FALSE,10,2026-09-16,2026-10-01,Flagged for Review
+EMP00134,Engineering,"Expat, Part-time",0,Compliant,FALSE,8,2026-09-04,2026-10-08,Rejected
+EMP00135,Human Resources,"Saudi, Full-time",5,Non-compliant,FALSE,7,2026-09-03,2026-09-22,Flagged for Review
+EMP00136,Operations,"Expat, Full-time",10,Compliant,FALSE,7,2026-09-06,2026-09-24,Approved
+EMP00137,Procurement,"Expat, Full-time",15,Compliant,FALSE,3,2026-09-01,2026-10-03,Approved
+EMP00138,Human Resources,"Saudi, Full-time",12,Compliant,FALSE,6,2026-09-25,2026-10-02,Approved
+EMP00139,Engineering,"Saudi, Part-time",18,Compliant,FALSE,5,2026-09-08,2026-10-06,Approved
+EMP00140,Human Resources,"Expat, Full-time",8,Non-compliant,FALSE,10,2026-09-15,2026-09-29,Flagged for Review
+EMP00141,Finance,"Expat, Full-time",21,Compliant,FALSE,10,2026-09-10,2026-10-15,Approved
+EMP00142,Finance,"Expat, Full-time",0,Compliant,TRUE,4,2026-09-20,2026-10-14,Flagged for Review
+EMP00143,Engineering,"Expat, Part-time",20,Non-compliant,FALSE,7,2026-09-20,2026-10-09,Flagged for Review
+EMP00144,Engineering,"Expat, Part-time",10,Compliant,FALSE,8,2026-09-19,2026-10-04,Approved
+EMP00145,Operations,"Expat, Full-time",10,Compliant,FALSE,5,2026-09-26,2026-10-16,Approved
+EMP00146,Operations,"Saudi, Full-time",2,Compliant,FALSE,5,2026-09-18,2026-10-10,Rejected
+EMP00147,Procurement,"Saudi, Full-time",12,Compliant,FALSE,5,2026-09-01,2026-09-12,Approved
+EMP00148,Engineering,"Saudi, Full-time",0,Compliant,FALSE,10,2026-09-15,2026-09-23,Rejected
+EMP00149,Operations,"Expat, Part-time",3,Compliant,FALSE,2,2026-09-04,2026-10-04,Approved
+EMP00150,Finance,"Expat, Part-time",0,Compliant,FALSE,1,2026-09-25,2026-10-24,Rejected
+EMP00151,Finance,"Saudi, Part-time",15,Compliant,FALSE,4,2026-09-02,2026-09-20,Approved
+EMP00152,Engineering,"Expat, Part-time",15,Compliant,FALSE,1,2026-09-03,2026-09-22,Approved
+EMP00153,Operations,"Saudi, Part-time",14,Compliant,FALSE,1,2026-09-10,2026-10-09,Approved
+EMP00154,Procurement,"Expat, Full-time",8,Compliant,FALSE,3,2026-09-07,2026-09-22,Approved
+EMP00155,Operations,"Saudi, Full-time",0,Non-compliant,FALSE,2,2026-09-12,2026-09-29,Flagged for Review
+EMP00156,Operations,"Expat, Full-time",20,Non-compliant,FALSE,4,2026-09-11,2026-09-24,Flagged for Review
+EMP00157,Finance,"Saudi, Part-time",3,Compliant,TRUE,4,2026-09-15,2026-10-07,Flagged for Review
+EMP00158,Human Resources,"Expat, Full-time",7,Compliant,FALSE,7,2026-09-09,2026-10-02,Approved
+EMP00159,Engineering,"Saudi, Full-time",5,Compliant,FALSE,3,2026-09-20,2026-10-04,Approved
+EMP00160,Operations,"Expat, Full-time",10,Compliant,FALSE,5,2026-09-16,2026-10-11,Approved
+EMP00161,Operations,"Expat, Full-time",14,Compliant,FALSE,2,2026-09-07,2026-09-21,Approved
+EMP00162,Operations,"Saudi, Full-time",12,Non-compliant,FALSE,5,2026-09-05,2026-10-10,Flagged for Review
+EMP00163,Operations,"Expat, Full-time",12,Non-compliant,FALSE,4,2026-09-18,2026-09-23,Flagged for Review
+EMP00164,Human Resources,"Expat, Full-time",20,Compliant,TRUE,8,2026-09-17,2026-10-18,Flagged for Review
+EMP00165,Human Resources,"Saudi, Full-time",18,Compliant,FALSE,8,2026-09-22,2026-10-12,Approved
+EMP00166,Engineering,"Expat, Full-time",10,Compliant,FALSE,5,2026-09-18,2026-10-13,Approved
+EMP00167,Operations,"Saudi, Full-time",15,Compliant,TRUE,1,2026-09-14,2026-10-03,Flagged for Review
+EMP00168,Operations,"Saudi, Part-time",20,Compliant,FALSE,6,2026-09-04,2026-09-17,Approved
+EMP00169,Operations,"Saudi, Full-time",20,Compliant,FALSE,8,2026-09-22,2026-09-27,Approved
+EMP00170,Engineering,"Expat, Full-time",15,Compliant,FALSE,3,2026-09-07,2026-10-04,Approved
+EMP00171,Operations,"Expat, Part-time",12,Compliant,FALSE,10,2026-09-14,2026-09-25,Approved
+EMP00172,Finance,"Saudi, Part-time",10,Compliant,FALSE,8,2026-09-09,2026-10-08,Approved
+EMP00173,Finance,"Saudi, Part-time",21,Compliant,FALSE,2,2026-09-07,2026-10-05,Approved
+EMP00174,Human Resources,"Expat, Part-time",0,Compliant,FALSE,4,2026-09-10,2026-10-04,Rejected
+EMP00175,Operations,"Expat, Full-time",2,Compliant,FALSE,5,2026-09-23,2026-09-30,Rejected
+EMP00176,Human Resources,"Expat, Full-time",14,Compliant,FALSE,7,2026-09-17,2026-10-08,Approved
+EMP00177,Procurement,"Saudi, Part-time",3,Compliant,FALSE,1,2026-09-17,2026-10-19,Approved
+EMP00178,Finance,"Saudi, Full-time",18,Compliant,FALSE,5,2026-09-20,2026-10-16,Approved
+EMP00179,Engineering,"Saudi, Full-time",5,Compliant,FALSE,8,2026-09-09,2026-09-28,Rejected
+EMP00180,Operations,"Expat, Full-time",5,Compliant,FALSE,1,2026-09-06,2026-09-23,Approved
+EMP00181,Operations,"Saudi, Full-time",15,Compliant,FALSE,1,2026-09-03,2026-09-09,Approved
+EMP00182,Engineering,"Saudi, Full-time",20,Non-compliant,TRUE,1,2026-09-25,2026-09-30,Flagged for Review
+EMP00183,Procurement,"Saudi, Full-time",2,Compliant,FALSE,3,2026-09-16,2026-09-27,Rejected
+EMP00184,Engineering,"Saudi, Full-time",2,Compliant,FALSE,10,2026-09-16,2026-10-05,Rejected
+EMP00185,Procurement,"Expat, Full-time",21,Compliant,TRUE,2,2026-09-10,2026-09-27,Flagged for Review
+EMP00186,Operations,"Saudi, Full-time",0,Non-compliant,TRUE,10,2026-09-08,2026-10-13,Flagged for Review
+EMP00187,Human Resources,"Saudi, Part-time",2,Compliant,TRUE,1,2026-09-10,2026-09-20,Flagged for Review
+EMP00188,Engineering,"Saudi, Part-time",3,Compliant,FALSE,6,2026-09-12,2026-09-22,Rejected
+EMP00189,Operations,"Saudi, Part-time",3,Compliant,FALSE,8,2026-09-02,2026-09-23,Rejected
+EMP00190,Procurement,"Saudi, Part-time",14,Compliant,FALSE,8,2026-09-20,2026-10-18,Approved
+EMP00191,Operations,"Saudi, Part-time",15,Non-compliant,FALSE,4,2026-09-07,2026-09-27,Flagged for Review
+EMP00192,Operations,"Saudi, Part-time",20,Compliant,FALSE,2,2026-09-12,2026-10-04,Approved
+EMP00193,Human Resources,"Expat, Part-time",18,Compliant,FALSE,8,2026-09-01,2026-09-27,Approved
+EMP00194,Procurement,"Expat, Full-time",10,Compliant,FALSE,1,2026-09-14,2026-10-01,Approved
+EMP00195,Finance,"Expat, Part-time",0,Compliant,FALSE,10,2026-09-05,2026-10-08,Rejected
+EMP00196,Procurement,"Expat, Part-time",15,Compliant,FALSE,2,2026-09-15,2026-10-18,Approved
+EMP00197,Procurement,"Saudi, Full-time",21,Compliant,FALSE,3,2026-09-17,2026-10-17,Approved
+EMP00198,Procurement,"Expat, Full-time",18,Compliant,FALSE,10,2026-09-24,2026-10-27,Approved
+EMP00199,Procurement,"Expat, Part-time",5,Non-compliant,FALSE,7,2026-09-06,2026-09-27,Flagged for Review
+EMP00200,Operations,"Saudi, Full-time",2,Compliant,FALSE,6,2026-09-02,2026-09-19,Rejected
