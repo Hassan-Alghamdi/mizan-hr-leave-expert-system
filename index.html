@@ -218,6 +218,6 @@ $('cRun').onclick=runCap;$('qRun').onclick=runQ;$('useProj').onclick=useProject;
 $('upl').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{let raw;if(/\.csv$/i.test(f.name))raw=H.parseCSV(await f.text());else{const wb=XLSX.read(await f.arrayBuffer());raw=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{raw:false,defval:''})}load(raw,f.name)}catch(err){$('dInfo').innerHTML='<span style="color:var(--bad)">Could not read this file: '+err.message+'</span>'}};
 useProject();
 </script>
-<div style="position:fixed;left:0;right:0;bottom:0;text-align:center;font:12px system-ui,sans-serif;color:#6b7f78;background:rgba(255,255,255,.85);padding:4px 8px;z-index:50;pointer-events:none">© 2026 Hassan Al-Ghamdi · MIT License · <a href="https://github.com/Hassan-Alghamdi/mizan-hr-leave-expert-system" style="color:#00695c;pointer-events:auto" target="_blank" rel="noopener">GitHub</a></div>
+<div style="position:fixed;left:0;right:0;bottom:0;text-align:center;font:12px system-ui,sans-serif;color:#6b7f78;background:rgba(255,255,255,.85);padding:4px 8px;z-index:50;pointer-events:none">© 2026 Hassan Al-Ghamdi · MIT License · <a href="https://github.com/Hassan-Alghamdi/mizan-hr-leave-expert-system" style="color:#00695c;pointer-events:auto" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/hassan-alghamdi-48891a3ab/" style="color:#00695c;pointer-events:auto" target="_blank" rel="noopener">LinkedIn</a></div>
 </body>
 </html>
